@@ -12,7 +12,9 @@ automated testing with pytest.
 - Python 3.11
 - FastAPI
 - SQLAlchemy
-- SQLite
+- PostgreSQL (main database)
+- SQLite (automated testing)
+- psycopg 3
 - Alembic
 - Pydantic
 - JWT authentication (python-jose)
@@ -99,11 +101,30 @@ SECRET_KEY=YOUR_GENERATED_SECRET_KEY
 
 Never commit your .env file to Git.
 
+### PostgreSQL Configuration
+
+This project uses PostgreSQL as its main database.
+
+1. Install PostgreSQL.
+2. Create a database user.
+3. Create a database owned by that user.
+4. Configure DATABASE_URL in the .env file.
+
+Example:
+
+DATABASE_URL=postgresql+psycopg://rentcar_user:YOUR_PASSWORD@localhost:5432/rentcar_db
+
+If the password contains special characters, URL-encode it.
+
+Never commit database credentials to Git.
+
 ### 6. Set up the database
 
-This project uses SQLite and Alembic for database migrations.
+This project uses PostgreSQL and Alembic for database migrations.
+SQLite is used for automated testing.
 
-The SQLite database file is not included in the repository.
+The PostgreSQL database must be created before applying migrations.
+Database credentials are configured through environment variables.
 
 To create the database and apply all migrations, run:
 

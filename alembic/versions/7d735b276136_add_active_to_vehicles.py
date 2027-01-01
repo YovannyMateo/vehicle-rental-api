@@ -34,7 +34,7 @@ def upgrade() -> None:
             sa.Column("active", sa.Boolean(), nullable=True)
         )
 
-    op.execute("UPDATE vehicles SET active = 1")
+    op.execute("UPDATE vehicles SET active = TRUE")
 
     with op.batch_alter_table("vehicles") as batch_op:
         batch_op.alter_column(
